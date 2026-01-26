@@ -1,0 +1,18 @@
+services:
+  alohamini-sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: alohamini-sim:latest
+    container_name: alohamini-simulation
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - ROS_DISTRO=humble
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    command: bash
